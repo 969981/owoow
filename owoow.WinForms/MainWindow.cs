@@ -1515,8 +1515,7 @@ public partial class MainWindow : Form
     {
         if (Encounters.Personal is not null)
         {
-            // Special handling to keep Jangmo-o, Hakamo-o, Kommo-o, and Porygon-Z. Silvally-10+ also need to be filtered out
-            List<string> range = Encounters.GetDexRecOptions();
+            List<string> range = GetDexRecOptions();
 
             CB_DexRec1.Items.Clear();
             CB_DexRec2.Items.Clear();
@@ -1954,11 +1953,12 @@ public partial class MainWindow : Form
 
                             string moves = string.Empty;
 
-
+                            int[] pp = [pk.Move1_PP, pk.Move2_PP, pk.Move3_PP, pk.Move4_PP];
+                            var i = 0;
                             foreach (int move in pk.Moves)
                             {
                                 if (move == 0) break;
-                                moves += $"{n}- {Strings.Move[move]}";
+                                moves += $"{n}- {Strings.Move[move]} ({pp[i++]} PP)";
                             }
 
                             string output =
